@@ -12,8 +12,9 @@ function fetchEvspcOutages_(stations) {
     }
   }));
   const outages = [];
-  for (let i = 0; i < requests.length; i += 10) {
-    let pending = requests.slice(i, i + 10);
+  const batchSize = CONFIG.SYNC_BATCH_SIZE || 25;
+  for (let i = 0; i < requests.length; i += batchSize) {
+    let pending = requests.slice(i, i + batchSize);
     for (let attempt = 0; attempt < 3 && pending.length; attempt++) {
       const retry = [];
       UrlFetchApp.fetchAll(pending.map(item => item.request)).forEach((response, offset) => {
@@ -28,7 +29,7 @@ function fetchEvspcOutages_(stations) {
         }
       });
       pending = retry;
-      if (pending.length) Utilities.sleep(500);
+      if (pending.length) Utilities.sleep(200);
     }
   }
   return outages;

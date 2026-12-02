@@ -12,6 +12,8 @@ const CONFIG = {
   API_URL: 'https://cskh.evnspc.vn/TraCuu/GetThongTinLichNgungGiamCungCapDien',
   API_METHOD: 'GET',
   DAYS_AHEAD: 7,
+  // Number of EVNSPC customer lookups sent in parallel during refresh.
+  SYNC_BATCH_SIZE: 50,
   NEARBY_RADIUS_KM: 3,
   EVNSPC_DONG_NAI_UNITS: ['PK0100','PK0200','PK0300','PK0400','PK0500','PK0600','PK0700','PK0800','PK0900','PK1000','PK1100','PK9900']
 };

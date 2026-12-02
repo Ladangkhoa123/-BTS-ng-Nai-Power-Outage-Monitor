@@ -50,7 +50,7 @@
   function exportCsv() { run('exportData', [], csv => { if (!csv) return showNotice('Không tạo được file CSV.'); const blob = new Blob(['\ufeff' + csv], {type:'text/csv;charset=utf-8'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `lich-cup-dien-${dateKey(new Date())}.csv`; a.click(); URL.revokeObjectURL(a.href); }); }
   document.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => { currentFilter = b.dataset.filter; document.querySelectorAll('[data-filter]').forEach(x => x.classList.toggle('active', x === b)); render(); });
   $('applyBtn').onclick = render; $('search').onkeydown = e => { if (e.key === 'Enter') render(); }; $('exportBtn').onclick = exportCsv; $('topExportBtn').onclick = exportCsv;
-  $('refreshBtn').onclick = () => { $('refreshBtn').disabled = true; load(true); setTimeout(() => $('refreshBtn').disabled = false, 20000); };
+  $('refreshBtn').onclick = () => { $('refreshBtn').disabled = true; showNotice('Đang cập nhật dữ liệu mới...'); load(true); setTimeout(() => $('refreshBtn').disabled = false, 20000); };
   $('closeModal').onclick = () => $('modal').classList.add('hidden'); $('modal').onclick = e => { if (e.target === $('modal')) $('modal').classList.add('hidden'); };
   // Use the last synchronized snapshot on first load. Full API synchronization
   // remains available through the Refresh button, so the page opens faster.
